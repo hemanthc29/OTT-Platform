@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlixWave - Premium Streaming Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Top Progress Bar (Loading State Indicator) -->
+    <div id="loading-bar" class="loading-bar"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="#/" class="logo">
+                <i class="fa-solid fa-play-circle logo-icon"></i>
+                <span class="logo-text">Flix<span class="logo-accent">Wave</span></span>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#/" class="nav-link active" data-route="home">Home</a></li>
+                    <li><a href="#/movies" class="nav-link" data-route="movies">Movies</a></li>
+                    <li><a href="#/tv-shows" class="nav-link" data-route="tv-shows">TV Shows</a></li>
+                    <li><a href="#/categories" class="nav-link" data-route="categories">Categories</a></li>
+                    <li><a href="#/my-list" class="nav-link" data-route="my-list">My List</a></li>
+                    <li><a href="#/about" class="nav-link" data-route="about">About</a></li>
+                    <li><a href="#/contact" class="nav-link" data-route="contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Search, Theme, Profile Panel -->
+            <div class="header-actions">
+                <!-- Search Form -->
+                <div class="search-box" id="search-box">
+                    <button class="search-btn" id="search-toggle" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input type="text" id="search-input" placeholder="Titles, people, genres..." autocomplete="off">
+                    <button class="search-clear" id="search-clear" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Theme Switcher -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon" style="display: none;"></i>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-menu">
+                    <button class="profile-btn" id="profile-btn" aria-label="Profile">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop" alt="User Profile" class="avatar">
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="dropdown-header">
+                            <span class="user-name">Alex Mercer</span>
+                            <span class="user-tier">Premium Member</span>
+                        </div>
+                        <hr>
+                        <a href="#/my-list" class="dropdown-item"><i class="fa-solid fa-heart"></i> My List</a>
+                        <a href="#/about" class="dropdown-item"><i class="fa-solid fa-circle-info"></i> Support</a>
+                        <hr>
+                        <a href="#" class="dropdown-item logout"><i class="fa-solid fa-sign-out-alt"></i> Sign Out</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+                    <i class="fa-solid fa-bars menu-open-icon"></i>
+                    <i class="fa-solid fa-xmark menu-close-icon" style="display: none;"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="#/" class="mobile-nav-link active" data-route="home"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#/movies" class="mobile-nav-link" data-route="movies"><i class="fa-solid fa-film"></i> Movies</a></li>
+                <li><a href="#/tv-shows" class="mobile-nav-link" data-route="tv-shows"><i class="fa-solid fa-tv"></i> TV Shows</a></li>
+                <li><a href="#/categories" class="mobile-nav-link" data-route="categories"><i class="fa-solid fa-list"></i> Categories</a></li>
+                <li><a href="#/my-list" class="mobile-nav-link" data-route="my-list"><i class="fa-solid fa-heart"></i> My List</a></li>
+                <li><a href="#/about" class="mobile-nav-link" data-route="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                <li><a href="#/contact" class="mobile-nav-link" data-route="contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="app-content"></main>
+
+    <!-- Trailer Popup Modal -->
+    <div class="modal-overlay" id="trailer-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close Trailer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="video-container">
+                <iframe id="trailer-video" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#/" class="logo">
+                    <i class="fa-solid fa-play-circle logo-icon"></i>
+                    <span class="logo-text">Flix<span class="logo-accent">Wave</span></span>
+                </a>
+                <p class="brand-description">Experience the ultimate cinematic universe with FlixWave. Stream unlimited movies, series, and documentaries on any device.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#/">Home</a></li>
+                        <li><a href="#/movies">Movies</a></li>
+                        <li><a href="#/tv-shows">TV Shows</a></li>
+                        <li><a href="#/categories">Categories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#/about">About Us</a></li>
+                        <li><a href="#/contact">Contact Support</a></li>
+                        <li><a href="#/faq">FAQs</a></li>
+                        <li><a href="#/terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new releases and exclusive offers.</p>
+                    <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Your email address" required aria-label="Email for Newsletter">
+                        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FlixWave Inc. Designed for cinematic excellence. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
